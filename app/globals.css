@@ -1,26 +1,256 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Farbtokens aus dem Projekt-Briefing.
+  Gemeinsame Farben gelten für alle Themes.
+  accent, accent-soft und accent-deep wechseln über data-theme am html-Element.
+  Salbei ist der Standard, auch ohne gesetztes Attribut.
+*/
+:root,
+html[data-theme="salbei"] {
+  --paper: #f8f5ee;
+  --surface: #ffffff;
+  --ink: #1e2321;
+  --ink-soft: #4f5a54;
+  --line: #e3ded2;
+  --accent: #8fa896;
+  --accent-soft: #e4ebe2;
+  --accent-deep: #4f6b58;
+}
+
+html[data-theme="wasser"] {
+  --accent: #8aa9b8;
+  --accent-soft: #e1eaee;
+  --accent-deep: #3e6475;
+}
+
+html[data-theme="waldsee"] {
+  --accent: #5e8a8c;
+  --accent-soft: #dce8e6;
+  --accent-deep: #2f5558;
+}
+
+/* Farbpunkte im temporären Theme-Schalter. Dieselben Werte wie oben. */
+.theme-swatch-salbei {
+  background: #8fa896;
+}
+.theme-swatch-wasser {
+  background: #8aa9b8;
+}
+.theme-swatch-waldsee {
+  background: #5e8a8c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-deep: var(--accent-deep);
+  --font-sans: var(--font-jost), sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  color-scheme: light;
+  overflow-x: clip;
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-jost), sans-serif;
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.1875rem);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+h1,
+.text-h1 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.75rem, 1.3rem + 5.4vw, 5.25rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h2,
+.text-h2 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+h3,
+.text-h3 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.text-lead {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.label {
+  font-family: var(--font-jost), sans-serif;
+  font-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.page-wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.section-space {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.anchor-section {
+  scroll-margin-top: 5rem;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: max(100svh, 560px);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: white;
+}
+
+.hero-zoom {
+  position: absolute;
+  inset: -8%;
+  background:
+    radial-gradient(
+      90% 60% at 50% 18%,
+      color-mix(in srgb, var(--accent) 65%, white) 0%,
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent-deep) 35%, var(--ink)) 0%,
+      var(--accent-deep) 52%,
+      var(--accent) 100%
+    );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-zoom {
+    animation: hero-zoom 36s ease-out forwards;
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.35rem;
+  font-family: var(--font-jost), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent-deep);
+  color: white;
+}
+
+.btn-secondary {
+  min-height: 44px;
+  padding-inline: 0.15rem;
+  border-bottom: 1px solid var(--accent);
+  color: var(--accent-deep);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--accent-deep) 78%, var(--ink));
+  }
+
+  .btn-secondary:hover {
+    border-bottom-color: var(--accent-deep);
+  }
+}
+
+.reveal-start {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-start {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-in,
+  .header-bar,
+  .menu-overlay,
+  .hero-zoom {
+    transition: none;
+    animation: none;
+  }
+}
+
+.header-bar {
+  transition: transform 300ms ease;
+}
+
+.menu-overlay {
+  transition: opacity 300ms ease;
 }

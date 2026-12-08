@@ -86,7 +86,11 @@ mindestens 4.5:1 haben), accent für Details und Linien.
 Ein temporärer ThemeSwitcher (3 Farbpunkte, unten rechts) erlaubt das
 Umschalten und speichert die Wahl in localStorage. Er ist klar als
 TEMPORÄR kommentiert und lässt sich mit einer Zeile in layout.tsx
-entfernen, sobald die Farbwelt entschieden ist.
+entfernen.
+
+Entscheidung: Die drei Themes (salbei, wasser, waldsee) sind zunächst bestätigt.
+Standard ist "salbei". Der ThemeSwitcher bleibt, bis echte
+Fotos eingebaut sind, dann wird ein Theme fest gewählt.
 
 ## 5. Typografie (über next/font/google)
 - Überschriften: Cormorant Garamond (Regular, Italic für emotionale

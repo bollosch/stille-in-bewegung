@@ -1,0 +1,49 @@
+{
+  "id": "testimonials",
+  "name": "Testimonials",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Überschrift"
+          },
+          "type": "Text"
+        },
+        "items": {
+          "config": {
+            "fields": {
+              "quote": {
+                "config": {
+                  "label": "Zitat"
+                },
+                "type": "Text"
+              },
+              "name": {
+                "config": {
+                  "label": "Name"
+                },
+                "type": "Text"
+              },
+              "place": {
+                "config": {
+                  "label": "Ort"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Stimmen"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

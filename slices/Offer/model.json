@@ -1,0 +1,92 @@
+{
+  "id": "offer",
+  "name": "Offer",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Kleine Überzeile"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Überschrift"
+          },
+          "type": "Text"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "image": {
+          "config": {
+            "label": "Foto"
+          },
+          "type": "Image"
+        },
+        "image_position": {
+          "config": {
+            "default_value": "left",
+            "label": "Bildposition",
+            "options": [
+              "left",
+              "right"
+            ]
+          },
+          "type": "Select"
+        },
+        "link_label": {
+          "config": {
+            "label": "Linktext (Mehr erfahren)"
+          },
+          "type": "Text"
+        },
+        "link": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Link (Mehr erfahren)"
+          },
+          "type": "Link"
+        },
+        "booking_label": {
+          "config": {
+            "label": "Termin-Button: Text"
+          },
+          "type": "Text"
+        },
+        "booking_link": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Termin-Button: Link (z. B. Calendly)",
+            "select": "web"
+          },
+          "type": "Link"
+        },
+        "note_image": {
+          "config": {
+            "label": "Zweites Bild (optional, z. B. Behandlungsraum)"
+          },
+          "type": "Image"
+        },
+        "note_caption": {
+          "config": {
+            "label": "Bildunterschrift zweites Bild (optional)"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

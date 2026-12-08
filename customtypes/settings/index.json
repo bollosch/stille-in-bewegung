@@ -1,0 +1,111 @@
+{
+  "format": "custom",
+  "id": "settings",
+  "json": {
+    "Main": {
+      "site_title": {
+        "config": {
+          "label": "Seitentitel"
+        },
+        "type": "Text"
+      },
+      "tagline": {
+        "config": {
+          "label": "Untertitel"
+        },
+        "type": "Text"
+      },
+      "email": {
+        "config": {
+          "label": "E-Mail (wird geschützt angezeigt)"
+        },
+        "type": "Text"
+      },
+      "phone": {
+        "config": {
+          "label": "Telefon (wird geschützt angezeigt)"
+        },
+        "type": "Text"
+      },
+      "address": {
+        "config": {
+          "label": "Adresse (eine Zeile pro Absatz)",
+          "multi": "paragraph"
+        },
+        "type": "StructuredText"
+      },
+      "instagram_url": {
+        "config": {
+          "label": "Instagram",
+          "select": "web"
+        },
+        "type": "Link"
+      },
+      "soundcloud_url": {
+        "config": {
+          "label": "SoundCloud",
+          "select": "web"
+        },
+        "type": "Link"
+      },
+      "events_platform_label": {
+        "config": {
+          "label": "Veranstaltungsplattform: Linktext"
+        },
+        "type": "Text"
+      },
+      "events_platform_link": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Veranstaltungsplattform: Link"
+        },
+        "type": "Link"
+      },
+      "nav": {
+        "config": {
+          "fields": {
+            "label": {
+              "config": {
+                "label": "Text"
+              },
+              "type": "Text"
+            },
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "label": "Link"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Menü"
+        },
+        "type": "Group"
+      },
+      "legal_links": {
+        "config": {
+          "fields": {
+            "label": {
+              "config": {
+                "label": "Text"
+              },
+              "type": "Text"
+            },
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "label": "Link"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Rechtliches (Impressum, AGB, Datenschutz)"
+        },
+        "type": "Group"
+      }
+    }
+  },
+  "label": "Settings",
+  "repeatable": false,
+  "status": true
+}

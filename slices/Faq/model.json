@@ -1,0 +1,44 @@
+{
+  "id": "faq",
+  "name": "Faq",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Überschrift"
+          },
+          "type": "Text"
+        },
+        "items": {
+          "config": {
+            "fields": {
+              "question": {
+                "config": {
+                  "label": "Frage"
+                },
+                "type": "Text"
+              },
+              "answer": {
+                "config": {
+                  "label": "Antwort",
+                  "multi": "paragraph,strong,em,hyperlink"
+                },
+                "type": "StructuredText"
+              }
+            },
+            "label": "Fragen"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "photo_grid",
+  "name": "Photo Grid",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Satz über dem Raster"
+          },
+          "type": "Text"
+        },
+        "items": {
+          "config": {
+            "fields": {
+              "image": {
+                "config": {
+                  "label": "Foto"
+                },
+                "type": "Image"
+              }
+            },
+            "label": "Fotos (6 Stück)"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

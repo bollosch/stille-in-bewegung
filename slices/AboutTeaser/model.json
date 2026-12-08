@@ -1,0 +1,55 @@
+{
+  "id": "about_teaser",
+  "name": "About Teaser",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "image": {
+          "config": {
+            "label": "Foto"
+          },
+          "type": "Image"
+        },
+        "eyebrow": {
+          "config": {
+            "label": "Kleine Überzeile"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Überschrift"
+          },
+          "type": "Text"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "link_label": {
+          "config": {
+            "label": "Linktext"
+          },
+          "type": "Text"
+        },
+        "link": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Link"
+          },
+          "type": "Link"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

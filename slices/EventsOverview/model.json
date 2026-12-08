@@ -1,0 +1,74 @@
+{
+  "id": "events_overview",
+  "name": "Events Overview",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Überschrift"
+          },
+          "type": "Text"
+        },
+        "intro": {
+          "config": {
+            "label": "Einleitung"
+          },
+          "type": "Text"
+        },
+        "items": {
+          "config": {
+            "fields": {
+              "image": {
+                "config": {
+                  "label": "Foto"
+                },
+                "type": "Image"
+              },
+              "label": {
+                "config": {
+                  "label": "Kleine Überzeile"
+                },
+                "type": "Text"
+              },
+              "title": {
+                "config": {
+                  "label": "Titel"
+                },
+                "type": "Text"
+              },
+              "text": {
+                "config": {
+                  "label": "Text"
+                },
+                "type": "Text"
+              },
+              "link_label": {
+                "config": {
+                  "label": "Linktext"
+                },
+                "type": "Text"
+              },
+              "link": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "label": "Link"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Karten"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

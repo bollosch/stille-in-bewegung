@@ -1,0 +1,35 @@
+{
+  "id": "hero",
+  "name": "Hero",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "image": {
+          "config": {
+            "label": "Foto"
+          },
+          "type": "Image"
+        },
+        "title": {
+          "config": {
+            "label": "Titel"
+          },
+          "type": "Text"
+        },
+        "subtitle": {
+          "config": {
+            "label": "Untertitel"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

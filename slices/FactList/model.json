@@ -1,0 +1,43 @@
+{
+  "id": "fact_list",
+  "name": "Fact List",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Überschrift"
+          },
+          "type": "Text"
+        },
+        "items": {
+          "config": {
+            "fields": {
+              "label": {
+                "config": {
+                  "label": "Bezeichnung"
+                },
+                "type": "Text"
+              },
+              "value": {
+                "config": {
+                  "label": "Wert"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Einträge"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

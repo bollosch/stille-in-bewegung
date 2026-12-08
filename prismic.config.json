@@ -1,4 +1,13 @@
 {
   "repositoryName": "stille-in-bewegung",
-  "routes": []
+  "routes": [
+    {
+      "type": "homepage",
+      "path": "/"
+    },
+    {
+      "type": "page",
+      "path": "/:uid"
+    }
+  ]
 }

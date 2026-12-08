@@ -1,0 +1,42 @@
+{
+  "id": "cta_band",
+  "name": "Cta Band",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Überschrift"
+          },
+          "type": "Text"
+        },
+        "text": {
+          "config": {
+            "label": "Text"
+          },
+          "type": "Text"
+        },
+        "button_label": {
+          "config": {
+            "label": "Button: Text"
+          },
+          "type": "Text"
+        },
+        "button_link": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Button: Link"
+          },
+          "type": "Link"
+        }
+      },
+      "version": ""
+    }
+  ]
+}
