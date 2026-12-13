@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Fraunces, Gilda_Display, Jost, Julius_Sans_One } from "next/font/google";
 import Script from "next/script";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
@@ -8,12 +8,35 @@ import { Header } from "@/components/Header";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+/*
+  TEMPORÄR: drei Schriften zum Vergleichen der Überschriften.
+  Umgeschaltet wird über data-font am <html>-Element (ThemeSwitcher).
+  Sobald die Wahl feststeht, die beiden nicht gewählten Schriften hier
+  entfernen. Nur die Standardschrift wird vorgeladen.
+*/
+const julius = Julius_Sans_One({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-julius",
   display: "swap",
+});
+
+// Variable Schrift: SOFT (Weichheit), WONK (verspielte Formen) und opsz
+// (optische Größe) werden in globals.css eingestellt.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  axes: ["SOFT", "WONK", "opsz"],
+  variable: "--font-fraunces",
+  display: "swap",
+  preload: false,
+});
+
+const gilda = Gilda_Display({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-gilda",
+  display: "swap",
+  preload: false,
 });
 
 const jost = Jost({
@@ -37,22 +60,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="de"
       data-theme="salbei"
-      // Das Theme-Skript unten setzt data-theme vor dem Laden von React.
-      // Diese Angabe verhindert die dadurch sonst entstehende Warnung.
+      data-font="julius"
+      // Das Theme-Skript unten setzt data-theme und data-font vor dem Laden
+      // von React. Diese Angabe verhindert die dadurch sonst entstehende Warnung.
       suppressHydrationWarning
-      className={`${cormorant.variable} ${jost.variable} h-full antialiased`}
+      className={`${julius.variable} ${fraunces.variable} ${gilda.variable} ${jost.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <Script id="theme-init" strategy="beforeInteractive">
-          {`try{var t=localStorage.getItem("sib-theme");if(t==="salbei"||t==="wasser"||t==="waldsee"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}`}
+          {`try{var t=localStorage.getItem("sib-theme");if(t==="salbei"||t==="wasser"||t==="waldsee"){document.documentElement.setAttribute("data-theme",t)}var f=localStorage.getItem("sib-font");if(f==="julius"||f==="fraunces"||f==="gilda"){document.documentElement.setAttribute("data-font",f)}}catch(e){}`}
         </Script>
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
         {/* TEMPORÄR: diese Zeile löschen, wenn die Farbwelt feststeht. */}
         <ThemeSwitcher />
+        <PrismicPreview repositoryName={repositoryName} />
       </body>
-      <PrismicPreview repositoryName={repositoryName} />
     </html>
   );
 }

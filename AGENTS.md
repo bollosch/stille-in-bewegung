@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -66,19 +66,29 @@ Nie Hex-Werte in Komponenten schreiben, nur diese Tokens verwenden.
 Diese Werte sind Startwerte und werden später im Browser feinjustiert.
 
 Gemeinsam für alle Themes:
-- paper:      #F8F5EE  (Seitenhintergrund, cremeweiß)
+- paper:      #FAF7F1  (Seitenhintergrund, warm cremig; 13.12.2026
+  von #F8F5EE aufgehellt)
 - surface:    #FFFFFF  (Karten, helle Flächen)
 - ink:        #1E2321  (Text, Überschriften, fast schwarz)
 - ink-soft:   #4F5A54  (Fließtext sekundär)
-- line:       #E3DED2  (Haarlinien)
+- line:       #E5DFD4  (Haarlinien)
 
 Pro Theme (gesetzt über data-theme am <html>-Element):
 - Theme "salbei" (Standard): accent #8FA896, accent-soft #E4EBE2,
-  accent-deep #4F6B58
+  accent-deep #4F6B58, deep #152330 (schieferblau),
+  on-deep-soft #C3CBD0, on-deep-accent #B9CDBE
 - Theme "wasser":            accent #8AA9B8, accent-soft #E1EAEE,
-  accent-deep #3E6475
+  accent-deep #3E6475, deep #111E33 (nachtblau),
+  on-deep-soft #C0C9D4, on-deep-accent #B4CAD6
 - Theme "waldsee":           accent #5E8A8C, accent-soft #DCE8E6,
-  accent-deep #2F5558
+  accent-deep #2F5558, deep #0E222B (petrolblau),
+  on-deep-soft #BDCCCE, on-deep-accent #A9C9C6
+- on-deep: #FAF7F1 (Überschriften auf deep, für alle Themes gleich)
+
+Dunkle Kontrastflächen: deep als Hintergrund mit heller Schrift, für den
+Footer und evtl. das Foto-Raster. Im Code genügt die Klasse
+surface-deep am Abschnitt; sie färbt Text, Labels, Knöpfe (als Kontur)
+und Fokusrahmen passend um.
 
 Verwendung: accent-soft als Abschnittshintergrund im Wechsel mit paper,
 accent-deep für Buttons und Links (weißer Text darauf muss Kontrast
@@ -93,8 +103,39 @@ Standard ist "salbei". Der ThemeSwitcher bleibt, bis echte
 Fotos eingebaut sind, dann wird ein Theme fest gewählt.
 
 ## 5. Typografie (über next/font/google)
-- Überschriften: Cormorant Garamond (Regular, Italic für emotionale
-  Momente), nur ab größeren Größen verwenden.
+- Überschriften (h1–h3): in Erprobung (seit 13.12.2026). Kleinbuchstaben,
+  wo möglich: Fraunces und Gilda in normaler Schreibweise, nur Julius in
+  GROSSBUCHSTABEN (hat keine echten Kleinbuchstaben). Drei Schriften, wählbar
+  über den temporären Umschalter (data-font am <html>, localStorage
+  "sib-font"). Cormorant Garamond und Tenor Sans sind entfernt.
+- Fraunces (seit 13.12.2026, ersetzt Tenor Sans): kostenlose Alternative
+  zu TAN Mon Chéri (SIL Open Font License, auch kommerziell). Variable
+  Schrift in der weichen Einstellung: Strichstärke 300, SOFT 100 (weich),
+  WONK 1 (verspielte Formen). Hat einen echten Kursivschnitt, der bei
+  Bedarf zusätzlich geladen werden kann.
+- Leitsatz/Untertitel (.text-lead): dieselbe Schrift wie die
+  Überschriften, aber in normaler Schreibweise, nicht kursiv. Hinweis:
+  Julius Sans One hat keine echten Kleinbuchstaben (zeigt Kapitälchen).
+- Technik: CSS-Variable --font-heading samt --heading-scale,
+  --heading-weight, --heading-variation, --heading-transform und
+  Buchstabenabstand je Schrift in app/globals.css. Nach der Entscheidung
+  die nicht gewählten Schriften aus app/layout.tsx und globals.css
+  entfernen.
+
+Legende des temporären Umschalters (unten rechts, Knöpfe von links
+nach rechts):
+| Reihe            | Knopf 1             | Knopf 2           | Knopf 3            |
+|------------------|---------------------|-------------------|--------------------|
+| oben: Schrift    | Julius Sans One     | Fraunces (soft)   | Gilda Display      |
+|                  | (Standard, Caps)    | (weiche Serife)   | (Serifenschrift)   |
+| unten: Farbe     | Salbei (Standard)   | Wasser            | Waldsee            |
+|                  | grün, schieferblau  | blau, nachtblau   | türkis, petrolblau |
+- Weitere Wunschschrift: Badger (nicht bei Google Fonts). Nur einbindbar
+  über next/font/local mit eigenen Webfont-Dateien (.woff2) und einer
+  Lizenz, die Web-Nutzung erlaubt. Dateien liefert die Nutzerin.
+  Gleiches gilt für TAN Mon Chéri (kommerzielle Schrift; kostenlose
+  Versionen erlauben meist nur private Nutzung, Lizenz vor dem
+  Einbinden prüfen).
 - Fließtext: Jost (Regular/Medium), mindestens 17px, Zeilenhöhe ~1.7.
 - Labels, Navigation, Buttons: Jost, Versalien, kleine Größe, weiter
   Buchstabenabstand (~0.16em).
@@ -260,3 +301,42 @@ Platzhalter-Strategie:
   Tracking und kein Cookie-Banner ohne Rücksprache.
 - Platzhaltertexte ohne Heilversprechen ("heilt", "behandelt
   Krankheiten"), stattdessen Sprache des Wohlbefindens.
+
+## 13. Aktueller Stand
+Nach jedem abgeschlossenen Schritt aktualisieren. Ein neuer Chat setzt
+hier an.
+
+Erledigt:
+- Schritt 1: Next.js-Grundgerüst, Prismic-Repository verbunden.
+- Schritt 2: Prismic-Modelle lokal angelegt (customtypes: settings,
+  homepage, page; 10 Slices in slices/). Im Git committet.
+- Next.js auf 16.5.1 aktualisiert (Sicherheitslücken behoben).
+- Modelle mit `npx prismic push` zu Prismic hochgeladen (12.12.2026:
+  3 Typen, 10 Slices). Nach Modelländerungen: erst committen, dann
+  erneut pushen (nur nach Zustimmung der Nutzerin).
+- Farben und Schriften (13.12.2026): hellerer Cremeton, tiefe Blautöne
+  je Theme mit Klasse surface-deep, Überschriften-Schrift umschaltbar
+  (Julius, Fraunces, Gilda). Entscheidung über Schrift und Theme offen.
+- Code-Prüfung (13.12.2026): 404 für unbekannte Unterseiten,
+  PrismicPreview im body, ungenutzte Vorlagen-Bilder entfernt.
+
+Offen:
+- Schritt 3: Slice-Komponenten bauen  ← als Nächstes
+- Schritt 4: Platzhalterinhalte (content/fallback.ts) und .env.local
+- Schritt 5: Startseite und Footer verbinden, mit ProtectedContact
+- Schritt 6: Lint, Build und npm run dev
+
+Hinweise:
+- Prismic-Repository gehört zum normalen Konto der Nutzerin (geklärt am
+  12.12.2026). Eine Gast-Konto-Warnung der CLI betrifft nur temporäre
+  Gast-Sessions und ist dann kein Problem.
+- Gearbeitet wird auf zwei Rechnern: zu Beginn `git pull`, am Ende
+  committen und pushen.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -5,29 +5,87 @@
   Gemeinsame Farben gelten für alle Themes.
   accent, accent-soft und accent-deep wechseln über data-theme am html-Element.
   Salbei ist der Standard, auch ohne gesetztes Attribut.
+
+  Dunkle Kontrastflächen (Footer, evtl. Foto-Raster) je Theme:
+  - deep:           tiefer Blauton, leicht in Richtung der Akzentfarbe gemischt
+  - on-deep:        Überschriften auf deep (cremeweiß)
+  - on-deep-soft:   Fließtext auf deep
+  - on-deep-accent: Labels, Linien und Fokus auf deep (aufgehellter Akzent)
+  Alle Textfarben auf deep haben mindestens 4.5:1 Kontrast.
 */
 :root,
 html[data-theme="salbei"] {
-  --paper: #f8f5ee;
+  --paper: #faf7f1;
   --surface: #ffffff;
   --ink: #1e2321;
   --ink-soft: #4f5a54;
-  --line: #e3ded2;
+  --line: #e5dfd4;
   --accent: #8fa896;
   --accent-soft: #e4ebe2;
   --accent-deep: #4f6b58;
+  --deep: #152330;
+  --on-deep: #faf7f1;
+  --on-deep-soft: #c3cbd0;
+  --on-deep-accent: #b9cdbe;
 }
 
 html[data-theme="wasser"] {
   --accent: #8aa9b8;
   --accent-soft: #e1eaee;
   --accent-deep: #3e6475;
+  --deep: #111e33;
+  --on-deep-soft: #c0c9d4;
+  --on-deep-accent: #b4cad6;
 }
 
 html[data-theme="waldsee"] {
   --accent: #5e8a8c;
   --accent-soft: #dce8e6;
   --accent-deep: #2f5558;
+  --deep: #0e222b;
+  --on-deep-soft: #bdccce;
+  --on-deep-accent: #a9c9c6;
+}
+
+/*
+  TEMPORÄR: Schrift der Überschriften (h1 bis h3), umschaltbar über
+  data-font am html-Element. Reihenfolge der Knöpfe: 1 Julius, 2 Fraunces,
+  3 Gilda. Nur Julius steht in Großbuchstaben (die Schrift hat ohnehin
+  keine echten Kleinbuchstaben); Fraunces und Gilda in normaler Schreibweise.
+  Fraunces läuft in der weichen Einstellung (SOFT 100, WONK 1) und leicht.
+  heading-scale (Größe) und tracking (Buchstabenabstand) gleichen die
+  unterschiedlich breiten Schriften optisch an. Der Leitsatz (.text-lead)
+  nutzt dieselbe Schrift in normaler Schreibweise.
+*/
+:root,
+html[data-font="julius"] {
+  --font-heading: var(--font-julius), "Trebuchet MS", sans-serif;
+  --heading-transform: uppercase;
+  --heading-weight: 400;
+  --heading-variation: normal;
+  --heading-scale: 0.74;
+  --heading-tracking-h1: 0.08em;
+  --heading-tracking: 0.08em;
+}
+
+html[data-font="fraunces"] {
+  --font-heading: var(--font-fraunces), Georgia, serif;
+  --heading-transform: none;
+  --heading-weight: 300;
+  --heading-variation: "SOFT" 100, "WONK" 1;
+  --heading-scale: 0.92;
+  --heading-tracking-h1: -0.01em;
+  --heading-tracking: 0;
+}
+
+html[data-font="gilda"] {
+  --font-heading: var(--font-gilda), Georgia, serif;
+  --heading-transform: none;
+  --heading-weight: 400;
+  --heading-variation: normal;
+  --heading-scale: 0.92;
+  --heading-tracking-h1: -0.01em;
+  --heading-tracking: 0;
 }
 
 /* Farbpunkte im temporären Theme-Schalter. Dieselben Werte wie oben. */
@@ -50,8 +108,12 @@ html[data-theme="waldsee"] {
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-deep: var(--accent-deep);
+  --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-soft: var(--on-deep-soft);
+  --color-on-deep-accent: var(--on-deep-accent);
   --font-sans: var(--font-jost), sans-serif;
-  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-display: var(--font-heading);
 }
 
 html {
@@ -83,36 +145,47 @@ body {
 }
 
 h1,
+.text-h1,
+h2,
+.text-h2,
+h3,
+.text-h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  font-variation-settings: var(--heading-variation);
+  text-transform: var(--heading-transform);
+  /* Keine künstliche Kursive bei Schriften ohne echten Kursivschnitt. */
+  font-synthesis: none;
+}
+
+h1,
 .text-h1 {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(2.75rem, 1.3rem + 5.4vw, 5.25rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: calc(clamp(2.75rem, 1.3rem + 5.4vw, 5.25rem) * var(--heading-scale));
+  line-height: 1.08;
+  letter-spacing: var(--heading-tracking-h1);
 }
 
 h2,
 .text-h2 {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.12;
+  font-size: calc(clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem) * var(--heading-scale));
+  line-height: 1.15;
+  letter-spacing: var(--heading-tracking);
 }
 
 h3,
 .text-h3 {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem);
-  font-weight: 400;
-  line-height: 1.2;
+  font-size: calc(clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem) * var(--heading-scale));
+  line-height: 1.22;
+  letter-spacing: var(--heading-tracking);
 }
 
 .text-lead {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.35;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  font-weight: var(--heading-weight);
+  font-variation-settings: var(--heading-variation);
+  letter-spacing: 0.02em;
+  line-height: 1.45;
 }
 
 .label {
@@ -216,6 +289,49 @@ h3,
 
   .btn-secondary:hover {
     border-bottom-color: var(--accent-deep);
+  }
+}
+
+/*
+  Dunkle Kontrastfläche. Eine Klasse am Abschnitt genügt: Text, Labels,
+  Knöpfe und Fokusrahmen passen sich automatisch an.
+*/
+.surface-deep {
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+.surface-deep .label {
+  color: var(--on-deep-accent);
+}
+
+.surface-deep p:not(.label) {
+  color: var(--on-deep-soft);
+}
+
+.surface-deep :focus-visible {
+  outline-color: var(--on-deep-accent);
+}
+
+.surface-deep .btn-primary {
+  border: 1px solid var(--on-deep);
+  background: transparent;
+  color: var(--on-deep);
+}
+
+.surface-deep .btn-secondary {
+  border-bottom-color: var(--on-deep-accent);
+  color: var(--on-deep);
+}
+
+@media (hover: hover) {
+  .surface-deep .btn-primary:hover {
+    background: var(--on-deep);
+    color: var(--deep);
+  }
+
+  .surface-deep .btn-secondary:hover {
+    border-bottom-color: var(--on-deep);
   }
 }
 

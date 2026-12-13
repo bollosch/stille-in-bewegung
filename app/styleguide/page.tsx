@@ -17,6 +17,9 @@ const swatches = [
   { name: "accent", className: "bg-accent", note: "Details" },
   { name: "accent-soft", className: "bg-accent-soft", note: "Abschnitte" },
   { name: "accent-deep", className: "bg-accent-deep", note: "Knöpfe und Links" },
+  { name: "deep", className: "bg-deep", note: "Dunkle Flächen" },
+  { name: "on-deep-soft", className: "bg-on-deep-soft", note: "Text auf deep" },
+  { name: "on-deep-accent", className: "bg-on-deep-accent", note: "Labels auf deep" },
 ];
 
 export default function StyleguidePage() {
@@ -54,7 +57,7 @@ export default function StyleguidePage() {
             <p className="text-h2">Abschnittsüberschrift</p>
             <p className="text-h3">Kleinere Überschrift</p>
             <p className="text-lead text-ink">
-              Ein leiser Satz, kursiv, für einen ruhigen Moment.
+              Ein leiser Satz für einen ruhigen Moment.
             </p>
             <p>
               Fließtext in Jost. Mindestens 17 Pixel, mit viel Luft zwischen
@@ -69,6 +72,23 @@ export default function StyleguidePage() {
           <div className="mt-8 flex flex-col items-start gap-6">
             <Button href="#knoepfe">Termin anfragen</Button>
             <Button href="#knoepfe" variant="secondary">
+              Mehr erfahren
+            </Button>
+          </div>
+        </section>
+
+        <section id="dunkel" className="surface-deep -mx-[clamp(1.25rem,4vw,2.5rem)] px-[clamp(1.25rem,4vw,2.5rem)] py-16">
+          <p className="label">Kontakt</p>
+          <h2 className="mt-4">
+            Dunkle Kontrastfläche
+          </h2>
+          <p className="mt-4 max-w-prose">
+            So wirken Footer und andere dunkle Abschnitte. Eine Klasse
+            surface-deep am Abschnitt passt Text, Labels und Knöpfe an.
+          </p>
+          <div className="mt-8 flex flex-col items-start gap-6">
+            <Button href="#dunkel">E-Mail anzeigen</Button>
+            <Button href="#dunkel" variant="secondary">
               Mehr erfahren
             </Button>
           </div>
