@@ -70,6 +70,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="theme-init" strategy="beforeInteractive">
           {`try{var t=localStorage.getItem("sib-theme");if(t==="salbei"||t==="wasser"||t==="waldsee"){document.documentElement.setAttribute("data-theme",t)}var f=localStorage.getItem("sib-font");if(f==="julius"||f==="fraunces"||f==="gilda"){document.documentElement.setAttribute("data-font",f)}}catch(e){}`}
         </Script>
+        {/* Ohne JavaScript läuft das Einblenden nicht: dann alles sofort zeigen. */}
+        <noscript>
+          <style>{`.reveal-start{opacity:1;transform:none}`}</style>
+        </noscript>
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />

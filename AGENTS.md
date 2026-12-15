@@ -167,13 +167,19 @@ nach rechts):
   (accent-deep Outline), nie rot.
 
 ## 7. Aufbau der Startseite (Reihenfolge, Anker in Klammern)
-1. Hero: Foto mit Titel
-2. Über mich (#ueber-mich): Foto, kurzer Text, Link "Mehr erfahren"
-3. Thai Yoga Massage (#massage): Bild, kurzer Text, Button
-   "Termin anfragen" (verweist auf calendly.com), Link "Mehr erfahren". Optional ein zweites Bild
-   mit Bildunterschrift für den Behandlungsraum ("Heileraum")
-4. Hatha & Yin Yoga (#yoga): Bild, kurzer Text zum wöchentlichen
-   Angebot. KEIN "Mehr erfahren".
+1. Hero: Foto mit Titel "Stille in Bewegung", darunter "Verbundenheit
+   leben. Tiefe spüren." (13.12.2026)
+2. Über mich: Foto, ohne Überzeile, große Überschrift "Hi, ich bin
+   Lea.", kurzer Text, Link "Mehr erfahren" auf die eigene Seite
+   /ueber-mich (auch im Menü)
+3. Thai Yoga Massage: Bild, kurzer Text, Button
+   "Termin anfragen" (verweist auf calendly.com), Link "Mehr erfahren"
+   auf /thai-yoga-massage. Optional ein zweites Bild
+   mit Bildunterschrift für den Behandlungsraum ("Heilraum")
+4. Hatha & Yin Yoga: Bild, kurzer Text zum wöchentlichen
+   Angebot, Link "Mehr erfahren" auf /yoga (geändert am 13.12.2026).
+   Menü: Über mich, Massage und Yoga führen auf eigene Seiten,
+   Workshops (#events) und Kontakt (#kontakt) auf Abschnitte der Startseite.
 5. Workshops & Retreats (#events): drei Karten (Monatlicher Workshop,
    Körper im Fluss, Thai-Yoga-Massage-Retreats/Kurse) plus Link zur
    externen Veranstaltungsplattform (URL aus Prismic-Settings). Die Karte "Thai-Yoga-Massage-Kurse mit Bob" verlinkt auf www.bobthai.com (neuer Tab). Kursdetails folgen später, Karten ohne Link-Feld zeigen nur Text. Ist events_platform_link leer, wird der Plattform-Link ausgeblendet.
@@ -188,7 +194,7 @@ nach rechts):
 ## 8. Weitere Seiten (spätere Phase)
 Alle als Prismic-Dokumente vom Typ page mit einer Slice-Zone, über
 eine dynamische Route app/[uid]/page.tsx:
-/ueber-mich, /thai-yoga-massage, /workshops-retreats (ausführlich, mehr
+/ueber-mich, /thai-yoga-massage, /yoga, /workshops-retreats (ausführlich, mehr
 Bilder, Preise und Termine), /impressum, /datenschutz, /agb.
 Ein Link-Button in einem Slice wird nur angezeigt, wenn das Link-Feld
 in Prismic ausgefüllt ist.
@@ -247,7 +253,8 @@ Platzhalter-Strategie:
 - Keine horizontale Scrollbar auf 320px bis Desktop.
 - Tippflächen mindestens 44x44px. Telefon als tel:-Link, E-Mail als
   mailto:-Link.
-- Bilder über next/image mit sinnvollem sizes, Hero mit priority.
+- Bilder über next/image mit sinnvollem sizes, Hero mit preload (Next.js 16,
+  ersetzt das veraltete priority).
 - Server Components als Standard, "use client" nur wo nötig (Header,
   ThemeSwitcher, Reveal).
 - Semantisches HTML, genau ein h1 pro Seite, saubere Überschriften-
@@ -255,8 +262,12 @@ Platzhalter-Strategie:
 - Striktes TypeScript, kein any.
 - Logo: kreisrund, evtl. Halbmond zeigen. davor stilisierter, auffliegender Kolibri, Schnabel zeigt nach rechts
   oben, wenige geschwungene Linien, einfarbig über currentColor, lesbar
-  von 24px bis 120px. Als Komponente components/Logo.tsx. Die erste
-  Version ist ein Platzhalter und wird später ersetzt.
+  von 24px bis 120px. Als Komponente components/Logo.tsx.
+  Entschieden (15.12.2026): Variante C. Voller Mond als gefüllte
+  Kreisfläche, davor der Kolibri aus der Vorlage der Nutzerin (exakt
+  nachgezeichnet, Schnabel dünner und länger). Im Mond ist der Vogel
+  ausgespart, Flügel- und Schnabelspitzen ragen gefüllt heraus. Ein
+  einziger SVG-Pfad mit fill-rule evenodd, ohne Masken/IDs.
 
 ## 11. Kontaktdaten vor Crawlern schützen
 - E-Mail und Telefon liegen in Prismic (settings), stehen aber nie als
@@ -319,11 +330,18 @@ Erledigt:
   (Julius, Fraunces, Gilda). Entscheidung über Schrift und Theme offen.
 - Code-Prüfung (13.12.2026): 404 für unbekannte Unterseiten,
   PrismicPreview im body, ungenutzte Vorlagen-Bilder entfernt.
+- Schritt 3: alle 10 Slice-Komponenten gebaut (gemeinsamer Rahmen
+  components/SliceSection.tsx, Knöpfe über components/LinkButton.tsx).
+- Schritt 4: Platzhalter in content/fallback.ts (Startseite und
+  Unterseiten ueber-mich, thai-yoga-massage, yoga; Unsplash-Fotos
+  geprüft), Laden mit Platzhalter-Regel in content/getContent.ts,
+  .env.local mit USE_FALLBACK_CONTENT=true (nur lokal).
+- Startseite und Unterseiten lesen aus Prismic, Menü zeigt auf die
+  Unterseiten.
 
 Offen:
-- Schritt 3: Slice-Komponenten bauen  ← als Nächstes
-- Schritt 4: Platzhalterinhalte (content/fallback.ts) und .env.local
-- Schritt 5: Startseite und Footer verbinden, mit ProtectedContact
+- Schritt 5: Settings aus Prismic (Menü, Plattform-Link, Kontaktdaten),
+  Footer verbinden, mit ProtectedContact  ← als Nächstes
 - Schritt 6: Lint, Build und npm run dev
 
 Hinweise:
@@ -332,6 +350,9 @@ Hinweise:
   Gast-Sessions und ist dann kein Problem.
 - Gearbeitet wird auf zwei Rechnern: zu Beginn `git pull`, am Ende
   committen und pushen.
+- .env.local ist nicht im Git. Auf jedem Rechner einmal anlegen mit
+  der Zeile USE_FALLBACK_CONTENT=true, sonst zeigt die Startseite 404,
+  solange Prismic leer ist.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

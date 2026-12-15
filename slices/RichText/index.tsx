@@ -1,26 +1,25 @@
-import { FC } from "react";
-import { Content } from "@prismicio/client";
-import { SliceComponentProps } from "@prismicio/react";
+import type { FC } from "react";
+import { isFilled, type Content } from "@prismicio/client";
+import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
+import { SliceSection } from "@/components/SliceSection";
 
-/**
- * Props for `RichText`.
- */
 export type RichTextProps = SliceComponentProps<Content.RichTextSlice>;
 
-/**
- * Component for "Rich Text" Slices.
- */
-const RichText: FC<RichTextProps> = ({ slice }) => {
-	return (
-		<section
-			data-slice-type={slice.slice_type}
-			data-slice-variation={slice.variation}
-		>
-			Placeholder component for {slice.slice_type} (variation: {slice.variation}) slices.
-			<br />
-			<strong>You can edit this slice directly in your code editor.</strong>
-		</section>
-	)
+/*
+  Freier Textabschnitt (z. B. für ausführliche Beschreibungen, Impressum,
+  Datenschutz). Angenehme Zeilenlänge über max-w-prose.
+*/
+const RichText: FC<RichTextProps> = ({ slice, index }) => {
+  return (
+    <SliceSection slice={slice} index={index}>
+      <div className="max-w-prose">
+        {isFilled.keyText(slice.primary.heading) && <h2>{slice.primary.heading}</h2>}
+        <div className="rich-text mt-6 text-ink-soft">
+          <PrismicRichText field={slice.primary.text} />
+        </div>
+      </div>
+    </SliceSection>
+  );
 };
 
-export default RichText
+export default RichText;

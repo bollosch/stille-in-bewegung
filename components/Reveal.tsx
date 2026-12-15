@@ -29,7 +29,10 @@ export function Reveal({ children, className = "" }: RevealProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.18 },
+      // Startet, sobald der Abschnitt ein Stück (10 % der Fensterhöhe) ins
+      // Bild ragt. Funktioniert auch bei sehr langen Abschnitten, die nie zu
+      // einem festen Prozentsatz gleichzeitig sichtbar sind.
+      { threshold: 0, rootMargin: "0px 0px -10% 0px" },
     );
 
     observer.observe(element);

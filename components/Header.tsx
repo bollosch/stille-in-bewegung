@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 
+// Über mich, Massage und Yoga sind eigene Seiten, Workshops und Kontakt
+// springen zu Abschnitten der Startseite.
 const links = [
-  { href: "/#ueber-mich", label: "Über mich" },
-  { href: "/#massage", label: "Massage" },
-  { href: "/#yoga", label: "Yoga" },
+  { href: "/ueber-mich", label: "Über mich" },
+  { href: "/thai-yoga-massage", label: "Massage" },
+  { href: "/yoga", label: "Yoga" },
   { href: "/#events", label: "Workshops" },
   { href: "/#kontakt", label: "Kontakt" },
 ];

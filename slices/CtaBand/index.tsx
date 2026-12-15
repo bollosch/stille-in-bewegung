@@ -1,26 +1,29 @@
-import { FC } from "react";
-import { Content } from "@prismicio/client";
-import { SliceComponentProps } from "@prismicio/react";
+import type { FC } from "react";
+import { isFilled, type Content } from "@prismicio/client";
+import type { SliceComponentProps } from "@prismicio/react";
+import { LinkButton } from "@/components/LinkButton";
+import { SliceSection } from "@/components/SliceSection";
 
-/**
- * Props for `CtaBand`.
- */
 export type CtaBandProps = SliceComponentProps<Content.CtaBandSlice>;
 
-/**
- * Component for "Cta Band" Slices.
- */
-const CtaBand: FC<CtaBandProps> = ({ slice }) => {
-	return (
-		<section
-			data-slice-type={slice.slice_type}
-			data-slice-variation={slice.variation}
-		>
-			Placeholder component for {slice.slice_type} (variation: {slice.variation}) slices.
-			<br />
-			<strong>You can edit this slice directly in your code editor.</strong>
-		</section>
-	)
+/*
+  Aufforderung mit Knopf (z. B. "Termin anfragen") auf der dunklen
+  Kontrastfläche. Zentriert und ruhig.
+*/
+const CtaBand: FC<CtaBandProps> = ({ slice, index }) => {
+  return (
+    <SliceSection slice={slice} index={index} tone="deep">
+      <div className="mx-auto max-w-2xl text-center">
+        <h2>{slice.primary.heading}</h2>
+        {isFilled.keyText(slice.primary.text) && (
+          <p className="mt-6">{slice.primary.text}</p>
+        )}
+        <div className="mt-10">
+          <LinkButton field={slice.primary.button_link} label={slice.primary.button_label} />
+        </div>
+      </div>
+    </SliceSection>
+  );
 };
 
-export default CtaBand
+export default CtaBand;
