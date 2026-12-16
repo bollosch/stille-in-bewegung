@@ -90,7 +90,7 @@ export function Header() {
     <>
       <header
         className={`header-bar fixed inset-x-0 top-0 z-40 h-16 border-b border-line bg-paper/90 backdrop-blur-md ${
-          visible ? "translate-y-0" : "pointer-events-none -translate-y-full"
+          visible ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0"
         }`}
         inert={!visible}
       >

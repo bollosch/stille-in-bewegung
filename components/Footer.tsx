@@ -6,22 +6,24 @@ import { Logo } from "@/components/Logo";
   Sie kommen später über ProtectedContact.
   Instagram- und SoundCloud-Adressen kommen später aus Prismic,
   deshalb sind die Icons noch keine Links.
+  Die Haarlinie oben trennt den Footer von einem dunklen Abschnitt davor
+  (z. B. CtaBand auf den Unterseiten).
 */
 export function Footer() {
   return (
-    <footer id="kontakt" className="anchor-section border-t border-line bg-paper">
+    <footer id="kontakt" className="surface-deep anchor-section border-t border-on-deep-accent/25">
       <div className="page-wrap section-space flex flex-col gap-8">
-        <Logo className="size-16 text-ink" />
-        <p className="text-h3">Lea Schmidt</p>
-        <address className="text-ink-soft not-italic">
+        <Logo className="size-16" />
+        <h2 className="text-h3">Lea Schmidt</h2>
+        <address className="text-on-deep-soft not-italic">
           Musterstraße 1
           <br />
           12345 Musterdorf
         </address>
-        <p className="max-w-md text-ink-soft">
+        <p className="max-w-md">
           E-Mail und Telefon werden später erst nach einem Klick eingeblendet.
         </p>
-        <div className="flex gap-2 text-ink">
+        <div className="-ml-3 flex gap-2">
           <span
             className="inline-flex size-11 items-center justify-center"
             role="img"
@@ -62,7 +64,7 @@ export function Footer() {
             </svg>
           </span>
         </div>
-        <p className="label text-ink-soft">Impressum · AGB · Datenschutz</p>
+        <p className="label">Impressum · AGB · Datenschutz</p>
       </div>
     </footer>
   );

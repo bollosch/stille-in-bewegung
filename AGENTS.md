@@ -160,7 +160,8 @@ nach rechts):
   gestapelt, Bild und Text exakt gleich breit, ohne Überlappung.
 - Animationen: sanft. Einblenden beim Scrollen (Opacity plus 16px
   Slide, 700ms, ease-out, nur einmal), Hero-Foto mit sehr langsamem
-  Zoom. Menü 300ms. Alles abschaltbar über prefers-reduced-motion.
+  Zoom und leichtem Parallax (Foto scrollt langsamer als der Titel, reines
+  CSS). Menüleiste 600ms, mobiles Menü 300ms (16.12.2026). Alles abschaltbar über prefers-reduced-motion.
   Zunächst ohne Animations-Bibliothek, nur CSS und eine kleine
   Reveal-Komponente.
 - Hover-Effekte nur in @media (hover: hover). Fokus-Zustände sichtbar
@@ -338,6 +339,8 @@ Erledigt:
   .env.local mit USE_FALLBACK_CONTENT=true (nur lokal).
 - Startseite und Unterseiten lesen aus Prismic, Menü zeigt auf die
   Unterseiten.
+- Feinschliff (16.12.2026): Footer dunkel (surface-deep), Parallax im
+  Hero, Menüleiste blendet weich ein und aus.
 
 Offen:
 - Schritt 5: Settings aus Prismic (Menü, Plattform-Link, Kontaktdaten),

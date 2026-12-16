@@ -220,6 +220,8 @@ h3,
   justify-content: center;
   overflow: hidden;
   color: white;
+  /* Misst, wie weit der Hero aus dem Bild gescrollt ist (für hero-parallax). */
+  view-timeline-name: --hero;
 }
 
 .hero-zoom {
@@ -313,6 +315,31 @@ h3,
 @media (prefers-reduced-motion: no-preference) {
   .hero-zoom {
     animation: hero-zoom 36s ease-out forwards;
+  }
+
+  /*
+    Parallax: Das Foto scrollt langsamer als Titel und Logo. Reines CSS,
+    ohne Scroll-Listener. Browser ohne Unterstützung zeigen den Hero normal.
+    hero-zoom nutzt transform, hero-parallax nutzt translate, deshalb
+    stören sich die beiden Animationen nicht.
+  */
+  @supports (animation-timeline: view()) {
+    .hero-zoom {
+      animation:
+        hero-zoom 36s ease-out forwards,
+        hero-parallax linear both;
+      animation-timeline: auto, --hero;
+      animation-range: normal, exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes hero-parallax {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 25%;
   }
 }
 
@@ -419,6 +446,28 @@ h3,
     transform 700ms ease-out;
 }
 
+/*
+  Menüleiste: gleitet und blendet weich ein und aus. Tailwind verschiebt über
+  die Eigenschaft translate (nicht transform), deshalb steht sie hier.
+*/
+.header-bar {
+  transition:
+    translate 600ms ease-out,
+    opacity 600ms ease-out;
+}
+
+/* Beim Schließen bleibt das Menü sichtbar, bis es ausgeblendet ist. */
+.menu-overlay {
+  transition:
+    opacity 300ms ease,
+    visibility 0s linear 300ms;
+}
+
+.menu-overlay.visible {
+  transition: opacity 300ms ease;
+}
+
+/* Muss nach den Regeln oben stehen, sonst wird sie überschrieben. */
 @media (prefers-reduced-motion: reduce) {
   .reveal-start {
     opacity: 1;
@@ -428,16 +477,9 @@ h3,
   .reveal-in,
   .header-bar,
   .menu-overlay,
+  .menu-overlay.visible,
   .hero-zoom {
     transition: none;
     animation: none;
   }
-}
-
-.header-bar {
-  transition: transform 300ms ease;
-}
-
-.menu-overlay {
-  transition: opacity 300ms ease;
 }
